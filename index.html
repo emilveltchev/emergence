@@ -642,9 +642,29 @@
             }
         });
         
+        // Touch support for mobile
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            for (let i = 0; i < 10; i++) {
+                plants.push(new Plant(
+                    touch.clientX + (Math.random() - 0.5) * 50,
+                    touch.clientY + (Math.random() - 0.5) * 50
+                ));
+            }
+        });
+        
+        // Debug
+        console.log('Starting Emergence...');
+        
         resize();
+        console.log('Canvas:', width, 'x', height);
+        
         init();
+        console.log('Initialized:', creatures.length, 'creatures,', plants.length, 'plants');
+        
         animate();
+        console.log('Animation started');
     </script>
 </body>
 </html>
